@@ -24,6 +24,8 @@ NEXT_PUBLIC_FIREBASE_APP_ID=...
 ALPHAVANTAGE_API_KEY=...
 SENDGRID_API_KEY=...
 FCM_SERVER_KEY=...
+PRICE_CACHE_TTL_SECONDS=60
+FX_CACHE_TTL_SECONDS=60
 ```
 
 ## Firebase
@@ -44,4 +46,11 @@ FCM_SERVER_KEY=...
 ## CI (GitHub Actions)
 - 워크플로: `.github/workflows/ci.yml`
 - 필요 Secrets 예시: `ALPHAVANTAGE_API_KEY`, `SENDGRID_API_KEY`, `FCM_SERVER_KEY`, (선택) `NEXT_PUBLIC_FIREBASE_*`
+
+## Vercel 배포 메모
+- Root Directory: `web`
+- Framework: Next.js (자동 감지)
+- Install: `npm install`
+- Build: `npm run build`
+- Output: 기본(자동) 사용
 
