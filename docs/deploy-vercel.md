@@ -1,11 +1,11 @@
 # Vercel 배포 가이드
 
-## 디렉터리/빌드
-- Root Directory: `web`
-- Framework: Next.js (자동 감지)
-- Install: `npm install`
-- Build: `npm run build`
-- Output: 기본 설정(자동) 사용
+## 디렉터리/빌드 (모노레포: web/)
+- Root Directory: 대시보드에서 `web`으로 설정
+- Framework: Next.js
+- Install: `cd web && npm install`
+- Build: `cd web && npm run build`
+- Output: `web/.next` (vercel.json에 설정)
 
 ## 환경 변수 (Vercel Settings > Environment Variables)
 - 클라이언트: `NEXT_PUBLIC_FIREBASE_API_KEY`, `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`, `NEXT_PUBLIC_FIREBASE_PROJECT_ID`, `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET`, `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID`, `NEXT_PUBLIC_FIREBASE_APP_ID`
