@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useForm, useWatch } from "react-hook-form";
+import { Resolver, useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { PortfolioInput, TargetRatio } from "@/lib/types";
@@ -84,7 +84,7 @@ export default function PortfolioPage() {
   const { user } = useAuth();
 
   const form = useForm<FormValues>({
-    resolver: zodResolver<FormValues>(formSchema),
+    resolver: zodResolver(formSchema) as Resolver<FormValues>,
     defaultValues: {
       band: 5,
       positions: [
