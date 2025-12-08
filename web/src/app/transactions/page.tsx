@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { useAuth } from "@/lib/useAuth";
 import { saveTransaction, saveCashDeposit } from "@/lib/firestore";
 import { AuthGate } from "@/components/AuthGate";
-import { Transaction, CashDeposit } from "@/lib/types";
+import { Transaction, CashDeposit, Currency } from "@/lib/types";
 
 export default function TransactionsPage() {
   const { user } = useAuth();
@@ -31,7 +31,12 @@ export default function TransactionsPage() {
     },
   });
 
-  const cashForm = useForm({
+  const cashForm = useForm<{
+    currency: Currency;
+    amount: number;
+    exchangeRate?: number;
+    type: "DEPOSIT" | "WITHDRAWAL";
+  }>({
     defaultValues: {
       currency: "KRW",
       amount: 100000,
@@ -68,14 +73,19 @@ export default function TransactionsPage() {
     setMessage("거래 기록을 저장했습니다.");
   };
 
-  const submitCash = async (values: Record<string, unknown>) => {
+  const submitCash = async (values: {
+    currency: Currency;
+    amount: number;
+    exchangeRate?: number;
+    type: "DEPOSIT" | "WITHDRAWAL";
+  }) => {
     if (!user) {
       setMessage("로그인 후 저장할 수 있습니다.");
       return;
     }
     const dep: CashDeposit = {
       id: crypto.randomUUID(),
-      currency: values.currency,
+      currency: values.currency as Currency,
       amount: Number(values.amount),
       exchangeRate: values.exchangeRate ? Number(values.exchangeRate) : undefined,
       type: values.type,
