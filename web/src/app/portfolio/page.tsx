@@ -84,7 +84,7 @@ export default function PortfolioPage() {
   const { user } = useAuth();
 
   const form = useForm<FormValues>({
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver<FormValues>(formSchema),
     defaultValues: {
       band: 5,
       positions: [
