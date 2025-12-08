@@ -2,14 +2,8 @@
   "version": 2,
   "builds": [
     {
-      "src": "web/next.config.ts",
+      "src": "web/package.json",
       "use": "@vercel/next"
-    }
-  ],
-  "routes": [
-    {
-      "src": "/(.*)",
-      "dest": "/web/$1"
     }
   ]
 }

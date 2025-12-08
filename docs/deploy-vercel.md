@@ -7,8 +7,7 @@
   ```json
   {
     "version": 2,
-    "builds": [{ "src": "web/next.config.ts", "use": "@vercel/next" }],
-    "routes": [{ "src": "/(.*)", "dest": "/web/$1" }]
+    "builds": [{ "src": "web/package.json", "use": "@vercel/next" }]
   }
   ```
 - Install/Build는 빌더가 `web`에서 자동 실행
