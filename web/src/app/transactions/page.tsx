@@ -11,7 +11,15 @@ export default function TransactionsPage() {
   const { user } = useAuth();
   const [message, setMessage] = useState<string | null>(null);
 
-  const txForm = useForm({
+  const txForm = useForm<{
+    symbol: string;
+    type: "BUY" | "SELL";
+    amount: number;
+    quantity: number;
+    price: number;
+    currency: "USD" | "KRW";
+    note: string;
+  }>({
     defaultValues: {
       symbol: "QQQ",
       type: "BUY",
@@ -32,14 +40,22 @@ export default function TransactionsPage() {
     },
   });
 
-  const submitTx = async (values: Record<string, unknown>) => {
+  const submitTx = async (values: {
+    symbol: string;
+    type: "BUY" | "SELL";
+    amount: number;
+    quantity: number;
+    price: number;
+    currency: "USD" | "KRW";
+    note: string;
+  }) => {
     if (!user) {
       setMessage("로그인 후 저장할 수 있습니다.");
       return;
     }
     const tx: Transaction = {
       id: crypto.randomUUID(),
-      symbol: values.symbol,
+      symbol: String(values.symbol),
       type: values.type,
       amount: Number(values.amount),
       quantity: Number(values.quantity),
