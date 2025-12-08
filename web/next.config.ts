@@ -1,7 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  experimental: {
+    serverComponentsExternalPackages: [
+      "pdfkit",
+      "fontkit",
+      "restructure",
+      "unicode-properties",
+      "deep-equal",
+    ],
+  },
 };
 
 export default nextConfig;
